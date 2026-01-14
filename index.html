@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hands-On AI Build: Building Your MVP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-dots" id="navDots"></div>
+        </nav>
+
+        <!-- Slides -->
+        <div class="slides" id="slides">
+            
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <div class="content">
+                    <span class="tag">Workshop</span>
+                    <h1>Hands-On AI Build: Building Your MVP</h1>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value">4h</div>
+                            <div class="stat-label">Duration</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">Code Required</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">10x</div>
+                            <div class="stat-label">Faster</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">MVP Essentials</span>
+                    <h1>What Makes an MVP?</h1>
+                    <div class="grid">
+                        <div class="card">
+                            <div class="icon">🤖</div>
+                            <h3>AI Integration</h3>
+                            <p>Built-in GPT connections without complex setup</p>
+                        </div>
+                        <div class="card">
+                            <div class="icon">💾</div>
+                            <h3>Simple Data</h3>
+                            <p>Essential tables only - no over-engineering</p>
+                        </div>
+                        <div class="card">
+                            <div class="icon">⚡</div>
+                            <h3>Fast Deploy</h3>
+                            <p>From idea to live URL in minutes</p>
+                        </div>
+                        <div class="card">
+                            <div class="icon">🎨</div>
+                            <h3>Great UX</h3>
+                            <p>Modern, responsive design out of the box</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">Key Concept</span>
+                    <h1>Production vs Prototype</h1>
+                    <div class="comparison">
+                        <div class="comp-col production">
+                            <h3>🏢 Production</h3>
+                            <ul>
+                                <li>Complex schemas</li>
+                                <li>Multiple microservices</li>
+                                <li>Advanced caching</li>
+                                <li>Multi-region deployment</li>
+                            </ul>
+                            <div class="badge high">HIGH COMPLEXITY</div>
+                        </div>
+                        <div class="comp-col prototype">
+                            <h3>🚀 MVP</h3>
+                            <ul>
+                                <li>3-5 core tables</li>
+                                <li>Single service</li>
+                                <li>Basic caching</li>
+                                <li>Single region</li>
+                            </ul>
+                            <div class="badge low">LOW COMPLEXITY</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">Database</span>
+                    <h1>MVP Database Structure</h1>
+                    <div class="db-examples">
+                        <div class="db-card">
+                            <div class="db-name">👤 users</div>
+                            <div class="db-fields">id | email | name</div>
+                        </div>
+                        <div class="db-card">
+                            <div class="db-name">📝 posts</div>
+                            <div class="db-fields">id | user_id | content</div>
+                        </div>
+                        <div class="db-card">
+                            <div class="db-name">💬 comments</div>
+                            <div class="db-fields">id | post_id | text</div>
+                        </div>
+                    </div>
+                    <div class="tip">
+                        <strong>💡 Pro Tip:</strong> Start with 3-5 tables maximum. Add more only when users actually need them.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">Best Practices</span>
+                    <h1>Database Principles</h1>
+                    <div class="principles">
+                        <div class="principle">
+                            <div class="principle-num">1</div>
+                            <h3>Keep It Simple</h3>
+                            <p>Start with 3-5 tables. More complexity can wait for v2.0</p>
+                        </div>
+                        <div class="principle">
+                            <div class="principle-num">2</div>
+                            <h3>Avoid Deep Nesting</h3>
+                            <p>Two levels of relationships is usually enough</p>
+                        </div>
+                        <div class="principle">
+                            <div class="principle-num">3</div>
+                            <h3>Use Standard Patterns</h3>
+                            <p>Don't reinvent auth, sessions, or timestamps</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="slide">
+        
+                <div class="content">
+                    <span class="tag">Architecture</span>
+                    <h1>API & Web Services</h1>
+                    <div class="flow">
+                        <div class="flow-box">
+                            <div class="flow-icon">💻</div>
+                            <h4>Frontend</h4>
+                            <p>React/Vue UI</p>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="flow-box">
+                            <div class="flow-icon">⚡</div>
+                            <h4>API</h4>
+                            <p>RESTful endpoints</p>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="flow-box">
+                            <div class="flow-icon">🗄️</div>
+                            <h4>Backend</h4>
+                            <p>Database + Logic</p>
+                        </div>
+                    </div>
+                    <div class="tip">
+                        <strong>🔥 Tip:</strong> Use serverless functions (Vercel, Netlify, Supabase) instead of setting up servers. Deploy in seconds!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">Evolution</span>
+                    <h1>Traditional vs AI-Powered</h1>
+                    <div class="timeline">
+                        <div class="timeline-col old">
+                            <h3>🐢 Old Way</h3>
+                            <div class="timeline-items">
+                                <div class="timeline-item">Requirements (5 days)</div>
+                                <div class="timeline-item">Design (2 weeks)</div>
+                                <div class="timeline-item">Backend (1 week)</div>
+                                <div class="timeline-item">Frontend (3 weeks)</div>
+                                <div class="timeline-item">Testing (1 week)</div>
+                            </div>
+                            <div class="total">6-8 weeks</div>
+                        </div>
+                        <div class="timeline-col new">
+                            <h3>⚡ AI Way</h3>
+                            <div class="timeline-items">
+                                <div class="timeline-item">Write prompt (15 min)</div>
+                                <div class="timeline-item">AI generates (5 min)</div>
+                                <div class="timeline-item">Refine design (30 min)</div>
+                                <div class="timeline-item">Add features (1 hour)</div>
+                                <div class="timeline-item">Deploy (5 min)</div>
+                            </div>
+                            <div class="total">4 hours</div>
+                        </div>
+                    </div>
+                    <div class="highlight">
+                        <strong>240x faster!</strong> The future is here.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">Platform</span>
+                    <h1>Introducing Lovable.dev</h1>
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon">🧠</div>
+                            <h3>AI-First Design</h3>
+                            <p>Describe your app in plain English</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">☁️</div>
+                            <h3>Cloud Backend</h3>
+                            <p>Database, auth, storage included</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🎨</div>
+                            <h3>Instant Preview</h3>
+                            <p>See changes immediately</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🚀</div>
+                            <h3>One-Click Deploy</h3>
+                            <p>Live URL in minutes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">AI Strategy</span>
+                    <h1>Integrating AI</h1>
+                    <div class="comparison">
+                        <div class="comp-col">
+                            <h3>❌ Complex</h3>
+                            <ul>
+                                <li>Train custom models</li>
+                                <li>Setup GPU infrastructure</li>
+                                <li>Manage deployments</li>
+                                <li>Monitor model drift</li>
+                            </ul>
+                            <div class="time">Weeks to months</div>
+                        </div>
+                        <div class="comp-col">
+                            <h3>✅ Simple</h3>
+                            <ul>
+                                <li>Use OpenAI/Anthropic APIs</li>
+                                <li>Call pre-trained models</li>
+                                <li>Implement prompts</li>
+                                <li>Monitor via dashboard</li>
+                            </ul>
+                            <div class="time">Minutes to hours</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">Prompting</span>
+                    <h1>Effective Prompts</h1>
+                    <div class="prompt-examples">
+                        <div class="prompt bad">
+                            <div class="label">❌ BAD</div>
+                            <div class="prompt-text">"Make me a social media app"</div>
+                            <p>Too vague - AI will guess everything</p>
+                        </div>
+                        <div class="prompt good">
+                            <div class="label">✅ GOOD</div>
+                            <div class="prompt-text">"Build a photo-sharing app like Instagram but for food. Include user profiles, photo upload with filters, likes/comments, and a feed. Use minimalist design with coral accents."</div>
+                            <p>Specific, clear, actionable</p>
+                        </div>
+                    </div>
+                    <div class="tips">
+                        <div class="tip-item">🎯 Be specific</div>
+                        <div class="tip-item">👥 Define users</div>
+                        <div class="tip-item">🎨 Describe style</div>
+                        <div class="tip-item">📚 Give examples</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">Process</span>
+                    <h1>AI Development Cycle</h1>
+                    <div class="cycle">
+                        <div class="cycle-step">
+                            <div class="cycle-icon">💭</div>
+                            <h4>Prompt</h4>
+                            <p>Describe what you want</p>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="cycle-step">
+                            <div class="cycle-icon">🤖</div>
+                            <h4>Generate</h4>
+                            <p>AI builds instantly</p>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="cycle-step">
+                            <div class="cycle-icon">👁️</div>
+                            <h4>Review</h4>
+                            <p>Test the output</p>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="cycle-step">
+                            <div class="cycle-icon">✨</div>
+                            <h4>Refine</h4>
+                            <p>Adjust with prompts</p>
+                        </div>
+                    </div>
+                    <div class="tip">
+                        <strong>⏱️ Speed:</strong> This entire cycle takes 2-5 minutes!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">Toolkit</span>
+                    <h1>Essential Tools</h1>
+                    <div class="tools">
+                        <div class="tool featured">
+                            <h3>💜 Lovable.dev</h3>
+                            <p>AI-first platform for full-stack apps</p>
+                            <div class="tool-tags">
+                                <span>Frontend</span>
+                                <span>Backend</span>
+                                <span>Hosting</span>
+                            </div>
+                        </div>
+                        <div class="tool">
+                            <h3>🐙 GitHub Copilot</h3>
+                            <p>AI pair programmer for custom code</p>
+                            <div class="tool-tags">
+                                <span>Autocomplete</span>
+                                <span>Bug Fixes</span>
+                            </div>
+                        </div>
+                        <div class="tool">
+                            <h3>⚡ Supabase</h3>
+                            <p>Open-source backend with Postgres</p>
+                            <div class="tool-tags">
+                                <span>Database</span>
+                                <span>Auth</span>
+                                <span>Storage</span>
+                            </div>
+                        </div>
+                        <div class="tool">
+                            <h3>🎨 V0 by Vercel</h3>
+                            <p>Generate UI components from text</p>
+                            <div class="tool-tags">
+                                <span>UI Design</span>
+                                <span>Components</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">Requirements</span>
+                    <h1>What You Need</h1>
+                    <div class="requirements">
+                        <div class="req essential">
+                            <div class="req-badge">Essential</div>
+                            <div class="req-icon">💻</div>
+                            <h3>Any Computer</h3>
+                            <p>Windows, Mac, Linux, or Chromebook</p>
+                        </div>
+                        <div class="req essential">
+                            <div class="req-badge">Essential</div>
+                            <div class="req-icon">🌐</div>
+                            <h3>Internet</h3>
+                            <p>Stable connection for cloud platforms</p>
+                        </div>
+                        <div class="req">
+                            <div class="req-badge">Recommended</div>
+                            <div class="req-icon">💳</div>
+                            <h3>Free Accounts</h3>
+                            <p>Lovable, Supabase, GitHub</p>
+                        </div>
+                        <div class="req">
+                            <div class="req-badge">Recommended</div>
+                            <div class="req-icon">💡</div>
+                            <h3>An Idea</h3>
+                            <p>A problem worth solving</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 15 -->
+            <div class="slide">
+                <div class="content">
+                    <span class="tag">Hands-On</span>
+                    <h1>Live Build Session</h1>
+                    <div class="plan">
+                        <div class="plan-phase">
+                            <h3>🎯 Phase 1: Planning (20 min)</h3>
+                            <ul>
+                                <li>Define MVP idea together</li>
+                                <li>Sketch core features</li>
+                                <li>Identify 3-5 tables</li>
+                                <li>Write initial prompt</li>
+                            </ul>
+                        </div>
+                        <div class="plan-phase">
+                            <h3>⚡ Phase 2: Building (100 min)</h3>
+                            <ul>
+                                <li>Generate app with Lovable</li>
+                                <li>Refine UI/UX iteratively</li>
+                                <li>Setup Supabase</li>
+                                <li>Add AI features</li>
+                                <li>Implement user flows</li>
+                            </ul>
+                        </div>
+                        <div class="plan-phase">
+                            <h3>🚀 Phase 3: Deploy (30 min)</h3>
+                            <ul>
+                                <li>Test critical paths</li>
+                                <li>Deploy to production</li>
+                                <li>Share with users</li>
+                                <li>Discuss next steps</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 16 -->
+            <div class="slide">
+                <div class="content center">
+                    <div class="cta-icon">🚀</div>
+                    <h1>Let's Build Something Amazing!</h1>
+                    <p class="cta-text">Your MVP journey starts today</p>
+                    <div class="cta-buttons">
+                        <button class="btn primary">✨ Start Building</button>
+                        <button class="btn secondary">💬 Ask Questions</button>
+                    </div>
+                    <div class="quote">
+                        "The best time to start was yesterday. The second best time is right now. With AI tools, your idea is just 4 hours away." 🎯
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="ctrl-btn" id="prevBtn">←</button>
+            <span class="indicator" id="indicator">1 / 16</span>
+            <button class="ctrl-btn" id="nextBtn">→</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
